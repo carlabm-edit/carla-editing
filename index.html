@@ -180,6 +180,7 @@
   .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   /* Projets verticaux (shorts) */
   .sub-eyebrow{margin:72px 0 22px}
+  .sub-eyebrow.first{margin-top:0}
   .grid-3.vertical{max-width:960px}
   .media.portrait{aspect-ratio:9/16}
   .proof{margin-top:44px}
@@ -292,14 +293,17 @@
               <span class="t-accent">Jamais le même montage.</span>
             </h2>
             <p class="body">
-              <span class="line">Vulgarisation médicale, think tank, solopreneurs :</span>
+              <span class="line">IA, think tank, industrie, solopreneurs :</span>
               <span class="line">chaque univers a son rythme, je le respecte.</span>
             </p>
           </div>
         </div>
+        <p class="eyebrow sub-eyebrow first">Podcasts et facecams</p>
         <div class="grid-2" id="project-grid"></div>
         <p class="eyebrow sub-eyebrow">Formats verticaux</p>
         <div class="grid-4" id="short-grid"></div>
+        <p class="eyebrow sub-eyebrow">Formats YouTube</p>
+        <div class="grid-2" id="yt-grid"></div>
       </div>
     </section>
 
@@ -308,6 +312,7 @@
       <div class="wrap">
         <p class="eyebrow">Ils m'ont fait confiance</p>
         <div class="clients-row">
+          <span class="client-logo"><img src="images/avatars/esprit-ia.png" alt="" loading="lazy"><span class="name">Esprit IA</span></span>
           <span class="client-logo"><img src="images/avatars/aoc.png" alt="" loading="lazy"><span class="name">AOC Productions</span></span>
           <span class="client-logo"><img src="images/avatars/grande-conversation.png" alt="" loading="lazy"><span class="name">La Grande Conversation</span></span>
           <span class="client-logo"><img src="images/avatars/le-board.png" alt="" loading="lazy"><span class="name">Le Board</span></span>
@@ -420,18 +425,28 @@
    - graded  : true si étalonné (bordure + badge orange)
    ========================================================== */
 const PROJECTS = [
+  { title:"Et si l'IA était déjà consciente ? (avec @LeFuturologue)",
+    client:"Esprit IA", format:"Podcast vidéo · incrustations et jeux",
+    tags:["Montage","Mixage","Habillage graphique","Étalonnage"], youtube:"rarRTnePGeQ", graded:true },
   { title:"Aurélie Catallo : canicules, pouvoir d'achat… L'agriculture peut-elle encore encaisser les chocs ?",
     client:"AOC Productions", format:"Podcast vidéo",
     tags:["Montage","Étalonnage"], youtube:"_n9rhVgwSdU", graded:true },
-  { title:"Tu factures 1000€ en freelance : il te reste combien ? (ça pique)",
+  { title:"Tu factures 1000€ en freelance : il te reste combien ? (ça pique)",
     client:"Le Board", format:"Facecam multicam",
     tags:["Montage","Mixage","Habillage graphique et sonore","Étalonnage"], youtube:"Yvy2oJ9fWb8", graded:true },
-  { title:"Le sport ne suffit pas (et c'est un médecin qui le dit)",
-    client:"Le Labo d'Hippocrate", format:"Podcast de vulgarisation médicale",
-    tags:["Montage","Mixage","Habillage graphique"], youtube:"Kmp_BOwnEJw", graded:false },
   { title:"55% des salariés ne veulent plus devenir manager ! Mais…",
     client:"L'industrie qui fait envie", format:"Podcast vidéo",
     tags:["Montage","Habillage graphique et sonore"], youtube:"5G-zo87nFq8", graded:false },
+];
+
+/* Formats YouTube (vlogs), 2 vidéos horizontales */
+const YOUTUBE = [
+  { title:"J’ai 30 jours pour sauver mon SaaS (je m’enferme dans une cabane)",
+    client:"Le Board", format:"Vlog build in public",
+    tags:["Montage","Habillage graphique et sonore","Étalonnage"], youtube:"WNg-eVtCECA", graded:true },
+  { title:"J’ai voulu fêter les 2 ans du podcast. Quelle idée !",
+    client:"L'industrie qui fait envie", format:"Vlog",
+    tags:["Montage","Habillage graphique et sonore"], youtube:"gh_UP8ULFEM", graded:false },
 ];
 
 const SHORTS = [
@@ -504,9 +519,10 @@ function card(p, i, list, portrait){
     </article>`;
 }
 
-const LISTS = { h: PROJECTS, v: SHORTS };
+const LISTS = { h: PROJECTS, v: SHORTS, y: YOUTUBE };
 document.getElementById("project-grid").innerHTML = PROJECTS.map((p,i) => card(p, i, "h", false)).join("");
 document.getElementById("short-grid").innerHTML   = SHORTS.map((p,i) => card(p, i, "v", true)).join("");
+document.getElementById("yt-grid").innerHTML      = YOUTUBE.map((p,i) => card(p, i, "y", false)).join("");
 
 document.addEventListener("click", e => {
   const b = e.target.closest(".play");
